@@ -13,7 +13,8 @@ const csp = [
   "worker-src 'self' blob:",
   "child-src blob:",
   `connect-src 'self' https://*.mapbox.com${isDev ? " ws: wss:" : ""}`,
-  "frame-ancestors 'none'",
+  // Nur die eigene Seite und die Netlify-Vorschau dürfen die App einbetten
+  "frame-ancestors 'self' https://app.netlify.com https://*.netlify.com",
   "base-uri 'self'",
   "form-action 'self'",
 ].join("; ");
@@ -30,7 +31,6 @@ const nextConfig: NextConfig = {
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "Permissions-Policy", value: "geolocation=(self), camera=(), microphone=()" },
-          { key: "X-Frame-Options", value: "DENY" },
         ],
       },
       {
