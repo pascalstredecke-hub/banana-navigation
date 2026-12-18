@@ -32,7 +32,7 @@ export function nextAnnouncement(
 ): { text: string | null; state: AnnouncerState } {
   if (progress.arrived) {
     if (state.arrivedSpoken) return { text: null, state };
-    return { text: "Du hast dein Ziel erreicht.", state: { ...state, arrivedSpoken: true } };
+    return { text: "Du hast dein Ziel erreicht. Schön, dass du gut angekommen bist!", state: { ...state, arrivedSpoken: true } };
   }
 
   const idx = progress.nextStepIndex;

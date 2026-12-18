@@ -70,7 +70,7 @@ describe("Formatierung", () => {
 describe("Anweisungen", () => {
   it("erzeugt deutsche Ansagen", () => {
     expect(spokenWithDistance(steps[1]!, 300)).toBe("In 300 Metern rechts abbiegen auf Hauptstraße.");
-    expect(spokenNow(steps[1]!)).toBe("Jetzt rechts abbiegen auf Hauptstraße.");
+    expect(spokenNow(steps[1]!)).toBe("Und jetzt rechts abbiegen auf Hauptstraße.");
     expect(spokenNow(steps[2]!)).toBe("Du hast dein Ziel erreicht.");
     expect(maneuverPhrase({ ...steps[1]!, maneuver: { ...steps[1]!.maneuver, type: "roundabout", exit: 2 } })).toBe(
       "Im Kreisverkehr die zweite Ausfahrt nehmen auf Hauptstraße",
@@ -121,8 +121,8 @@ describe("NavigationSession", () => {
       if (u.announcement) spoken.push(u.announcement);
     }
     expect(spoken.some((x) => x.startsWith("In ") && x.includes("rechts abbiegen"))).toBe(true);
-    expect(spoken).toContain("Jetzt rechts abbiegen auf Hauptstraße.");
-    expect(spoken[spoken.length - 1]).toBe("Du hast dein Ziel erreicht.");
+    expect(spoken).toContain("Und jetzt rechts abbiegen auf Hauptstraße.");
+    expect(spoken[spoken.length - 1]).toMatch(/^Du hast dein Ziel erreicht\./);
   });
 
   it("fordert bei Abweichung eine Neuberechnung an", () => {

@@ -7,6 +7,7 @@ export interface Settings {
   voiceEnabled: boolean;
   voiceVolume: number; // 0–1
   voiceRate: number; // 0.8–1.3
+  voicePitch: number; // 0.8–1.3 (etwas höher klingt freundlicher)
   voiceURI: string | null;
   profile: RoutingProfile;
   avoidTolls: boolean;
@@ -26,7 +27,8 @@ interface SettingsStore extends Settings {
 export const defaultSettings: Settings = {
   voiceEnabled: true,
   voiceVolume: 1,
-  voiceRate: 1,
+  voiceRate: 0.95,
+  voicePitch: 1.08,
   voiceURI: null,
   profile: "driving-traffic",
   avoidTolls: false,

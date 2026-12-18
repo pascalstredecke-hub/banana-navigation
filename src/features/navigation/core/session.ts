@@ -106,7 +106,7 @@ export class NavigationSession {
       announcement = res.text;
       if (progress.arrived) this.status = "arrived";
     } else if (shouldReroute) {
-      announcement = "Route wird neu berechnet.";
+      announcement = "Kein Problem, ich suche dir eine neue Route.";
     }
 
     return { status: this.status, progress, speed, announcement, shouldReroute };

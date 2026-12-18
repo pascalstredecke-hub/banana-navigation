@@ -60,7 +60,7 @@ function routeRequestBase() {
 function say(text: string) {
   const s = useSettings.getState();
   if (!s.voiceEnabled || useNavigation.getState().muted) return;
-  speak(text, { volume: s.voiceVolume, rate: s.voiceRate, voiceURI: s.voiceURI });
+  speak(text, { volume: s.voiceVolume, rate: s.voiceRate, pitch: s.voicePitch, voiceURI: s.voiceURI });
 }
 
 export const useNavigation = create<NavigationStore>()((set, get) => ({
@@ -120,7 +120,7 @@ export const useNavigation = create<NavigationStore>()((set, get) => ({
       lastAnnouncement: null,
       error: null,
     });
-    say("Route gestartet.");
+    say("Los geht’s! Ich bringe dich zu deinem Ziel. Gute Fahrt!");
   },
 
   stop: () => {

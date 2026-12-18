@@ -4,7 +4,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Building2, Car, MapPin, MonitorSmartphone, RotateCcw, Trash2, Volume2 } from "lucide-react";
 import { useSettings } from "@/features/settings/store";
 import { usePlaces } from "@/features/favorites/store";
-import { germanVoices, speak, speechSupported } from "@/services/speech";
+import { germanVoices, rankVoice, speak, speechSupported } from "@/services/speech";
 import { cn } from "@/lib/cn";
 
 function Section({ icon, title, children }: { icon: ReactNode; title: string; children: ReactNode }) {
@@ -45,7 +45,7 @@ export function SettingsPanel() {
   useEffect(() => {
     setSupported(speechSupported());
     if (!speechSupported()) return;
-    const load = () => setVoices(germanVoices());
+    const load = () => setVoices([...germanVoices()].sort((a, b) => rankVoice(b) - rankVoice(a)));
     load();
     window.speechSynthesis.addEventListener("voiceschanged", load);
     return () => window.speechSynthesis.removeEventListener("voiceschanged", load);
@@ -64,6 +64,10 @@ export function SettingsPanel() {
           Sprechtempo
           <input type="range" min={0.8} max={1.3} step={0.05} value={s.voiceRate} onChange={(e) => s.set("voiceRate", Number(e.target.value))} className="w-40 accent-[#FF3EA5]" />
         </label>
+        <label className="flex items-center justify-between gap-4 py-3 text-sm">
+          Tonhöhe
+          <input type="range" min={0.8} max={1.3} step={0.02} value={s.voicePitch} onChange={(e) => s.set("voicePitch", Number(e.target.value))} className="w-40 accent-[#FF3EA5]" />
+        </label>
         {voices.length > 0 && (
           <label className="flex items-center justify-between gap-4 py-3 text-sm">
             Stimme
@@ -72,7 +76,7 @@ export function SettingsPanel() {
               onChange={(e) => s.set("voiceURI", e.target.value || null)}
               className="max-w-[55%] rounded-xl border border-line bg-surface px-3 py-2 text-sm"
             >
-              <option value="">Automatisch</option>
+              <option value="">Automatisch (freundlichste)</option>
               {voices.map((v) => (
                 <option key={v.voiceURI} value={v.voiceURI}>
                   {v.name}
@@ -84,11 +88,23 @@ export function SettingsPanel() {
         <div className="py-3">
           <button
             type="button"
-            onClick={() => speak("In 300 Metern rechts abbiegen.", { volume: s.voiceVolume, rate: s.voiceRate, voiceURI: s.voiceURI })}
+            onClick={() =>
+              speak("Hallo! In 300 Metern rechts abbiegen. Du machst das super.", {
+                volume: s.voiceVolume,
+                rate: s.voiceRate,
+                pitch: s.voicePitch,
+                voiceURI: s.voiceURI,
+              })
+            }
             className="rounded-xl bg-white/5 px-4 py-2 text-sm font-medium text-neon-cyan hover:bg-white/10"
           >
             Ansage testen
           </button>
+          <p className="mt-3 text-xs leading-relaxed text-muted">
+            Tipp fürs iPhone: Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → Deutsch → z. B.
+            „Anna (Erweitert)“ oder „Helena (Premium)“ laden. Danach hier als Stimme auswählen – klingt viel
+            natürlicher.
+          </p>
         </div>
       </Section>
 

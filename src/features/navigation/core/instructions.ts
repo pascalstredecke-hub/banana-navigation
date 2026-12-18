@@ -107,7 +107,7 @@ export function spokenNow(step: RouteStep): string {
   if (step.maneuver.type === "arrive") return "Du hast dein Ziel erreicht.";
   const phrase = maneuverPhrase(step);
   if (phrase.startsWith("Dem Straßenverlauf")) return `${phrase}.`;
-  return `Jetzt ${lowerFirst(phrase)}.`;
+  return `Und jetzt ${lowerFirst(phrase)}.`;
 }
 
 /** "Dem Straßenverlauf für 12 Kilometer folgen." */
